@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>无界剧场 · ReScene Studio</title><meta name="color-scheme" content="dark"><link rel="stylesheet" href="/rs-design.css"><link rel="stylesheet" href="/theatre.css"><script defer src="/theatre.js"></script></head>
+<body class="rs-app"><script src="/rs-shell.js"></script><header class="appbar"><a class="brand" href="/" aria-label="返回 Studio 首页"><svg viewBox="0 0 35 35" aria-hidden="true"><path d="M6 21 18 5l10 7-11 16-11-7Z"/><path d="m20 25 10-12 2 9-8 9Z" opacity=".45"/></svg><span>ReScene <strong>Studio</strong><small>LINYANOS</small></span></a><nav aria-label="工作流"><a href="/">工作流首页</a><span aria-hidden="true">/</span><span>无界剧场</span></nav><span class="right"><span class="health" id="tg-health">连接本机</span><a id="tg-review-top" class="btn ghost" href="/production.html">视频审片台 ↗</a><a id="tg-open-top" class="btn ghost" href="/production.html" hidden>打开节点工作台 ↗</a></span></header>
+<main class="shell">
+ <aside class="rail" aria-label="开工导航"><span class="eyebrow">BEYOND THE FRAME</span><div class="rail-name">剧场制片</div><ol id="tg-steps">
+   <li data-step="1"><button type="button" data-target="tg-create"><i>01</i><span>建立项目<small>初始化工作目录</small></span></button></li>
+   <li data-step="2"><button type="button" data-target="tg-source"><i>02</i><span>放入原片<small>只读取，不覆盖</small></span></button></li>
+   <li data-step="3"><button type="button" data-target="tg-review"><i>03</i><span>审片与策划<small>真实索引 + 模型</small></span></button></li>
+   <li data-step="4"><button type="button" data-target="tg-graph"><i>04</i><span>节点与制片<small>核对后再开始</small></span></button></li>
+ </ol><div class="rail-foot"><div class="dot"></div> 素材默认保留在本机<br><span>源文件与候选版本分开存放。</span></div></aside>
+ <div class="content">
+  <section class="hero"><div><span class="eyebrow">THEATRE PRODUCTION / 剧场制片</span><h1 id="tg-title">新建无界剧场项目</h1><p id="tg-sub">把一部原片带进工作站。先建立项目，再放入素材、审片和安排制作。</p></div><span class="stage-tag" id="tg-stage">等待建立项目</span></section>
+  <div id="tg-message" class="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <section id="tg-create" class="panel">
+    <div class="section-head"><div><span class="eyebrow">01 / PROJECT</span><h2>建立制片项目</h2></div></div>
+    <form id="tg-create-form"><label class="field">项目名称<input id="tg-name" name="title" type="text" maxlength="100" placeholder="例如：宇宙末日 · 新实验" required autocomplete="off"></label>
+    <div class="pair"><label class="field">原片格式<select id="tg-layout" name="layout"><option value="unknown">先识别，不指定</option><option value="planar">普通平面视频</option><option value="erp-mono">原生 360° ERP · 单目</option><option value="erp-tb">原生 360° ERP · 上下双目</option></select></label><label class="field">目标宽度<select id="tg-width" name="resolution"><option>1920</option><option>3840</option><option selected>5760</option><option>7680</option></select></label></div>
+    <p class="muted">按原片实情选格式。把平片标为 ERP 并不能得到真正的 360° 成品。</p><button type="submit" class="btn primary">创建工作目录</button></form>
+  </section>
+  <section id="tg-source" class="panel" hidden>
+   <div class="section-head"><div><span class="eyebrow">02 / SOURCE</span><h2>放入原片</h2></div><span class="pill" id="tg-source-state">正在读取素材状态</span></div>
+   <p>在资源管理器地址栏打开下面的目录，只放一部原片（MP4／MOV／MKV／M4V／WebM）。复制结束后回到这里检查。</p>
+   <div class="source"><div><span class="muted">原片目录 · 01_Source</span><code id="tg-folder"></code></div><button type="button" class="btn ghost" id="tg-copy-folder">复制目录</button></div>
+   <details class="dirs"><summary>查看项目目录结构</summary><ol id="tg-dirs"></ol></details>
+   <div class="actions"><button type="button" class="btn ghost" id="tg-refresh">重新检查原片</button></div>
+  </section>
+  <section id="tg-review" class="panel" hidden>
+   <div class="section-head"><div><span class="eyebrow">03 / REVIEW &amp; PLAN</span><h2>启动审片</h2></div><span class="pill" id="tg-review-state">等待素材</span></div>
+   <div class="review-grid"><div><h3>真实帧索引</h3><p>按源时间戳索引显示帧，检测场景边界，抽取证据帧。索引不是语义分析，不会把未看过的画面写成已读。</p><button type="button" class="btn primary" id="tg-scan">从原片开始审片</button></div><div><h3>视觉策划与剧本</h3><p id="tg-model-copy">模型可用状态由本机检查。未配置模型时可先生成节点骨架，再交给外部工具。</p><details class="settings"><summary>配置本机视觉模型</summary><form id="tg-model-form">
+<label class="field">Ollama 本机地址<input id="tg-model-endpoint" value="http://127.0.0.1:11434" type="text" maxlength="80" inputmode="url" autocomplete="off"></label>
+<label class="field">已安装的视觉模型 ID<input id="tg-model-id" placeholder="按本机 Ollama 实际模型名填写" type="text" maxlength="80" autocomplete="off"></label>
+<div class="actions"><button class="btn ghost" type="submit" id="tg-model-save">保存配置</button><button class="btn ghost" type="button" id="tg-model-clear">取消本机模型</button></div>
+</form></details></div></div>
+   <div id="tg-task" class="task" hidden><span class="dot"></span><span id="tg-task-text"></span></div>
+   <div id="tg-stats" class="facts" hidden></div>
+   <div class="batch" id="tg-batch" hidden><div class="section-head"><div><h3>分批看帧</h3><p class="muted" id="tg-batch-detail">先指定源片帧号，再生成可核对的证据批次。</p></div><span id="tg-batch-state" class="pill">未准备</span></div>
+   <label class="field" id="tg-batch-picker-wrap" hidden>切换已保留批次<select id="tg-batch-picker"></select></label><div class="batch-fields"><label class="field">起始源帧（从 1 开始）<input id="tg-first" type="number" min="1" step="1" value="1"></label><label class="field">批次帧数<input id="tg-count" type="number" min="1" max="12" step="1" value="4"></label></div>
+   <div class="actions"><button type="button" class="btn ghost" id="tg-prepare">准备外部审片批次</button><button type="button" class="btn primary" id="tg-model-run">调用本机模型审这批</button><button type="button" class="btn ghost" id="tg-full-review">按批审完整片</button><button type="button" class="btn ghost" id="tg-review-stop" hidden>在帧边界暂停</button><button type="button" class="btn ghost" id="tg-batch-next">移到下一批</button><a class="btn ghost" id="tg-download-bundle" href="#" hidden>下载实帧与提示词</a></div><div class="frames" id="tg-batch-frames"></div></div>
+   <div id="tg-frames" class="frames"></div><details id="tg-notes" class="exchange" hidden><summary>查看已接入的画面证据</summary><ol id="tg-note-list" class="evidence-list"></ol></details>
+   <details id="tg-exchange" class="exchange"><summary>通过外部模型审片</summary><p>先完成帧索引，再复制策划提示词。把原片、代表帧或它们的证据按需交给你信任的外部模型；Studio 不会自动上传。</p><div class="actions"><button type="button" class="btn ghost" id="tg-prompt" disabled>复制审片提示词</button></div><details class="prompt-details"><summary>查看可复制提示词</summary><textarea id="tg-prompt-text" readonly rows="7" placeholder="待源帧索引完成"></textarea></details><div id="tg-import-area" hidden><label class="field">粘贴外部返回的结构化 JSON<textarea id="tg-result" rows="6" spellcheck="false" placeholder="粘贴 JSON，不执行模型返回的命令。"></textarea></label><button class="btn ghost" id="tg-import" type="button">校验并接入节点</button></div></details>
+   <details class="exchange" id="tg-storyboard-exchange" hidden><summary>形成分镜和剧本</summary><p id="tg-storyboard-note">根据已审片证据形成分镜和剧本，导入只写规划草稿，不替换任何母版。可以再确认填入现有分镜节点。</p><div class="actions"><button type="button" class="btn ghost" id="tg-storyboard-prompt">复制分镜／剧本提示词</button></div><details class="prompt-details"><summary>查看分镜提示词</summary><textarea id="tg-storyboard-prompt-text" readonly rows="6"></textarea></details><label class="field">粘贴分镜／剧本 JSON<textarea id="tg-storyboard-data" rows="6" spellcheck="false"></textarea></label><div class="actions"><button type="button" id="tg-storyboard-import" class="btn ghost">校验并保存分镜草稿</button><button type="button" id="tg-apply" class="btn primary" hidden>把草稿填入节点</button></div></details>
+  </section>
+  <section id="tg-graph" class="panel" hidden>
+   <div class="section-head"><div><span class="eyebrow">04 / PRODUCTION GRAPH</span><h2>节点与制片</h2></div><span class="pill" id="tg-graph-state">等待审片</span></div>
+   <div id="tg-plan" class="plan" hidden></div><ol id="tg-node-strip" class="nodes"></ol>
+   <p class="muted" id="tg-graph-note">审片后会显示可编辑的任务节点。已有原生 ERP 才能使用当前本机候选渲染器；平片可继续策划和交给外部制作工具。</p>
+   <div class="actions"><a class="btn primary" id="tg-open" href="/production.html">打开任务节点图 ↗</a><button type="button" id="tg-produce" class="btn ghost" disabled>自动制片</button><button type="button" id="tg-stop" class="btn ghost" hidden>在安全边界暂停</button></div>
+  </section>
+  <footer>ReScene Studio <span>·</span> 无界剧场 <span>·</span> 本机工作站</footer>
+ </div>
+</main>
+<dialog id="tg-confirm"><form method="dialog"><span class="eyebrow">PRODUCTION QUEUE</span><h2>开始候选制片？</h2><p id="tg-confirm-text"></p><p class="muted">这是有任务边界的本机队列，完成后会停止；不会启动尚未验证的 24 小时模型自动生产，也不会自动并入母版。</p><div class="actions"><button class="btn ghost" value="cancel">返回核对</button><button class="btn primary" value="yes">确认开始</button></div></form></dialog>
+<dialog id="tg-apply-confirm"><form method="dialog"><span class="eyebrow">STORYBOARD / APPROVAL</span><h2>把规划草稿写入节点？</h2><p>将按真实帧号更新受影响镜头的策划节点，后续节点可能需要重新核对。不会启动制片、删除旧候选或替换母版。</p><div class="actions"><button class="btn ghost" value="cancel">先不写入</button><button class="btn primary" value="yes">确认写入节点</button></div></form></dialog>
+<dialog id="tg-full-dialog"><form method="dialog"><span class="eyebrow">VISION REVIEW / WHOLE FILM</span><h2>按实际帧审完整片？</h2><p>将从已成功验收的帧继续，最多运行 24 小时。期间需要保持工作站、本机模型服务和电脑运行。只进行视觉审片，不会自动渲染或并入母版。</p><p class="muted">可以暂停。再次开始时保留已验收记录。模型服务错误、素材发生变化或到达运行上限都会停止。</p><div class="actions"><button class="btn ghost" value="cancel">先不运行</button><button class="btn primary" value="yes">确认审片</button></div></form></dialog>
+</body></html>

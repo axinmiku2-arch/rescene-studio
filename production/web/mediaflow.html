@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>媒体工坊 · ReScene Studio</title>
+<link rel="stylesheet" href="/rs-design.css">
+<link rel="stylesheet" href="/mediaflow.css">
+<script src="/mediaflow-viewers.js" defer></script><script src="/mediaflow.js" defer></script>
+</head>
+<body class="rs-app">
+<script src="/rs-shell.js"></script>
+<header class="mf-top">
+<a class="mf-brand" href="/" aria-label="返回 Studio 工作流选择"><span class="mf-logo" aria-hidden="true"></span><b>ReScene</b><span> / STUDIO</span></a>
+<nav class="mf-top-end" aria-label="工作流导航"><a id="mf-workflow-home" href="/">全部工作流</a><span aria-hidden="true">/</span><a id="mf-workflow-history" href="/">项目历史</a></nav>
+</header>
+<main class="mf-shell">
+<section class="mf-heading">
+ <div class="mf-ws-title"><span class="mf-ws-icon" id="mf-ws-icon" aria-hidden="true"></span><div><h1>媒体工坊</h1><p>原素材保留，每次运算独立保存在任务目录。</p></div></div>
+ <ol class="mf-steps" id="rs-steps" aria-label="处理流程">
+  <li data-step="import"><i>1</i>导入</li><li data-step="configure"><i>2</i>配置</li><li data-step="process"><i>3</i>处理</li><li data-step="review"><i>4</i>检查</li><li data-step="deliver"><i>5</i>导出</li>
+ </ol>
+ <div class="mf-heading-end"><a class="rs-btn rs-ghost" id="mf-history-link" href="/">项目历史</a><button class="mf-button mf-quiet" id="mf-refresh" type="button">刷新环境</button></div>
+</section>
+<div id="mf-global" role="status" class="mf-message" hidden></div>
+<div class="mf-layout">
+<nav class="mf-side" aria-label="媒体工作流">
+<div class="mf-kicker">工作流 / WORKFLOWS</div>
+<div id="mf-modes" class="mf-modes"></div>
+<div class="mf-side-note">素材和计算留在此工作站。此页不替代全景视频制片工作站。</div>
+</nav>
+<div class="mf-main">
+<section class="mf-card mf-config" aria-labelledby="mf-mode-title">
+<div class="mf-card-head"><div><div class="mf-kicker" id="mf-mode-index"></div><h2 id="mf-mode-title"></h2><p id="mf-mode-intro"></p></div><span id="mf-env" class="mf-env" role="status">读取计算环境…</span></div>
+<div class="mf-stage">
+<h3>01 <span>选择素材</span></h3>
+<p id="mf-src-note" class="mf-fine"></p><p id="mf-env-detail" class="mf-fine mf-env-detail" hidden></p><div class="mf-inline"><button id="mf-prepare" class="mf-button mf-quiet" type="button">建立任务 / 工作目录</button><button id="mf-rescan" class="mf-button mf-quiet" type="button" hidden>扫描工作目录</button></div>
+<p id="mf-entry-intent" class="mf-fine mf-entry-intent" hidden>正在准备新项目。点「新建项目」后才会创建工作目录。</p>
+<div id="mf-src-directory" class="mf-directory" hidden></div>
+<form id="mf-upload" class="mf-inline" hidden><label for="mf-files" class="mf-filepick">选择文件</label><input id="mf-files" name="files" type="file" multiple><button class="mf-button" type="submit">导入到 Studio</button><span id="mf-upload-state" class="mf-fine" role="status"></span></form>
+<div id="mf-sources" class="mf-sources" role="group" aria-label="可用素材"></div>
+</div>
+<div class="mf-stage">
+<h3>02 <span>计算与输出</span></h3>
+<form id="mf-run"><div id="mf-options" class="mf-options"></div><div class="mf-inline mf-launch-row"><button id="mf-launch" class="mf-button mf-primary" type="submit" disabled>开始计算</button><span id="mf-launch-note" class="mf-fine" role="status"></span></div></form>
+</div>
+</section>
+<section id="mf-preview" class="mf-card mf-preview" aria-labelledby="mf-preview-title">
+<div class="mf-card-head"><div><div class="mf-kicker">OUTPUT / REVIEW</div><h2 id="mf-preview-title">预览与成果</h2><p id="mf-preview-note">选择一项结果打开预览。</p></div><button id="mf-reset-view" class="mf-button mf-quiet" type="button" hidden>回正视角</button></div>
+<div id="mf-preview-tabs" class="mf-preview-tabs" role="group" aria-label="可用预览"></div>
+<div id="mf-view" class="mf-view"><div class="mf-empty"><b>暂无预览</b><span>真实计算成果会显示在这里。</span></div></div>
+<div id="mf-artifacts" class="mf-artifacts" aria-label="可下载文件"></div>
+</section>
+</div>
+<aside class="mf-card mf-queue" aria-labelledby="mf-queue-title">
+<div class="mf-card-head"><div><div class="mf-kicker">LOCAL JOBS</div><h2 id="mf-queue-title">任务记录</h2></div></div><div id="mf-jobs" class="mf-jobs"><p class="mf-fine">读取中…</p></div>
+<div id="mf-job-detail" class="mf-job-detail" hidden></div>
+</aside>
+</div>
+</main>
+</body></html>

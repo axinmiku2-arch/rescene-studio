@@ -1,0 +1,48 @@
+{
+  "id": "panorama-photo",
+  "schema": "rescene.studio.workflow-adapter.v1",
+  "version": "0.2.0",
+  "entrypoint": "adapter.py",
+  "defaultRuntime": "python",
+  "probe": [
+    "probe"
+  ],
+  "run": [
+    "run",
+    "--input",
+    "{input}",
+    "--output",
+    "{output}"
+  ],
+  "result": "panorama-result.json",
+  "resultSchema": "rescene.studio.panorama-result.v1",
+  "requiredWeights": [],
+  "backends": [
+    "roomvision-phone-sift-v1",
+    "roomvision-pose-projection-v1",
+    "roomvision-gpano-import-v1",
+    "roomvision-phone-r2-graphcut-review",
+    "rescene-stereo-pose-fusion-v1"
+  ],
+  "accepts": [
+    "roomvision.phone-panorama.v1 ZIP",
+    "roomvision.pano-keyframes.v1 JSON",
+    "equirectangular JPEG/PNG",
+    "rescene.stereo-panorama-sources.v2 capture directory or capture.json; Quest stitch, PICO validation only"
+  ],
+  "exitCodes": {
+    "0": "export-ready",
+    "1": "failed",
+    "2": "preview-only"
+  },
+  "phoneProfiles": [
+    "standard",
+    "graphcut-review"
+  ],
+  "stereoPerEyeWidths": [
+    2048,
+    4096
+  ],
+  "stereoSourceValidation": "exchange/panorama_v2.py",
+  "stereoExport": "Studio offline top-bottom; no automatic headset import"
+}

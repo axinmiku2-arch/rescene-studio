@@ -1,0 +1,132 @@
+{
+  "schema": "rescene.stereo.registry.v1",
+  "platform": "windows-x64",
+  "offline": true,
+  "workflowCommand": "adapters/stereo/Invoke-Stereo.ps1",
+  "engines": [
+    {
+      "id": "spatial-photo",
+      "selected": "da3-giant-1.1",
+      "runtime": "cuda",
+      "implemented": true,
+      "inputs": [
+        "PNG",
+        "JPEG",
+        "PIL-compatible RGB"
+      ],
+      "controls": {
+        "inference": [
+          392,
+          504,
+          700,
+          896,
+          1008
+        ],
+        "defaultInference": 504,
+        "disparityPercent": [
+          0.15,
+          3
+        ],
+        "defaultDisparityPercent": 1.2,
+        "convergence": [
+          0,
+          1
+        ],
+        "defaultConvergence": 0.35
+      },
+      "outputs": [
+        "Full-SBS.png",
+        "report.json",
+        "depth16.png",
+        "occlusion-mask.png"
+      ],
+      "defaultPhotoRoot": "external-stereo/photo-stereo-da3",
+      "sourceRevision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+      "modelRevision": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+      "modelBytes": 5422814644,
+      "modelSha256": "1e47a08338ca73a6d6a21d37fd060b26b993b672bc6ddf6295fe474df2592001",
+      "license": "DA3 weights CC BY-NC 4.0 according to verified local deployment documentation; local link only by default"
+    },
+    {
+      "id": "stereo-video",
+      "selected": "vda-base-native-temporal-nvenc",
+      "runtime": "cuda+hevc_nvenc",
+      "implemented": true,
+      "inputs": [
+        "FFmpeg/OpenCV-readable source with even frame dimensions"
+      ],
+      "sourceMaxFrames": 3000,
+      "sourceMinFrames": 2,
+      "sourceMaxPixels": 8500000,
+      "outputs": [
+        "stereo.mp4",
+        "manifest.json",
+        "pairs.jsonl",
+        "vfr-filter.txt"
+      ],
+      "previewSeconds": [
+        0,
+        30
+      ],
+      "defaultVideoRoot": "external-stereo/offline-stereo-lab",
+      "sourceRevision": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+      "modelRevision": "7231d0c6e260f54f103eba5005d01f6efa4f43db",
+      "modelBytes": 458247082,
+      "localModelSha256": "775e578e8f9431ec0496514aa466bd0a1f67c28d0f518267809f35a43c04329b",
+      "license": "VDA license review before any redistribution; local link by default"
+    }
+  ],
+  "environments": {
+    "desktopShared": {
+      "python": "3.12.13",
+      "torch": "2.7.1+cu128",
+      "cuda": "12.8",
+      "opencv": "5.0.0",
+      "numpy": "2.2.6",
+      "pillow": "12.3.0"
+    },
+    "qualityLab": {
+      "root": "external-stereo/stereocrafter",
+      "python": "venv\\Scripts\\python.exe",
+      "source": "studio",
+      "weights": "weights"
+    }
+  },
+  "optional": [
+    {
+      "id": "level3-stereocrafter",
+      "status": "existing_local_research_pipeline_opt_in_not_release",
+      "entry": "offline-stereo-lab\\level3\\run_level3.py",
+      "depth": "VDA Large",
+      "depthBytes": 1538392012,
+      "depthSHA256": "43df27c6b396042ba34ff7b798ab279f64d204d2e86d7a373968f8fa36d0e6fa",
+      "inpaint": "StereoCrafter v1",
+      "inpaintBytes": 3049441596,
+      "inpaintSHA256": "5ebd4c581e94fe4a5230aa9a81d3079a106a0879beba3e51050b0678baf6fe89",
+      "notice": "Local LICENSE permits academic/research/education only, not commercial/production.",
+      "wrapper": "Invoke-StereoResearch.ps1"
+    },
+    {
+      "id": "depthcrafter",
+      "status": "checkpoint_present_optional",
+      "modelBytes": 3049435868,
+      "localVerifiedSha256": "48feba12ce91f2ba2e7d3853bfcdd50ad45a4980be227f43f5add28baa451f94"
+    },
+    {
+      "id": "svd-xt-1.1",
+      "status": "v1_required_subset_files_present_vendor_doctor_to_verify; not_full_standalone_svd_model",
+      "observedComponents": [
+        "image_encoder/model.fp16.safetensors",
+        "vae/diffusion_pytorch_model.fp16.safetensors"
+      ]
+    },
+    {
+      "id": "m2svid",
+      "status": "source_and_runtime_present_verify_complete_authorized_weight_before_use"
+    },
+    {
+      "id": "dvd-1.1",
+      "status": "research_path_only_no_verified_checkpoint_in_default_runtime"
+    }
+  ]
+}

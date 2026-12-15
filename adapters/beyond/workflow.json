@@ -1,0 +1,25 @@
+{
+  "id": "beyond-frame-assembly",
+  "schema": "rescene.studio.workflow-adapter.v1",
+  "version": "0.1.0",
+  "entrypoint": "adapter.py",
+  "probe": [
+    "probe"
+  ],
+  "run": [
+    "run",
+    "--input",
+    "{input}",
+    "--output",
+    "{output}"
+  ],
+  "result": "beyond-assembly-result.json",
+  "resultSchema": "rescene.studio.beyond-assembly.v1",
+  "requiredWeights": [],
+  "videoOnly": true,
+  "assetPolicy": "No movie assets in release; explicit approved local inputs",
+  "runtime": [
+    "Python >=3.11",
+    "FFmpeg/FFprobe local, validated on 9.0.2"
+  ]
+}

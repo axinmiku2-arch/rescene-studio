@@ -1,0 +1,5 @@
+# Local runtime versions observed on 64-bit Windows / Python 3.12
+numpy==2.2.6
+Pillow==12.3.0
+scipy==1.18.1
+opencv-contrib-python==5.0.0.93

@@ -1,0 +1,41 @@
+{
+  "id": "reconstruction",
+  "engines": [
+    "RoomLab production worker",
+    "pycolmap 3.11.1",
+    "Brush baseline and local quality extensions",
+    "optional COLMAP 3.11.1 CUDA"
+  ],
+  "entry": {
+    "pwsh": "Invoke-Reconstruction.ps1",
+    "python": "reconstruct.py",
+    "staging": "Stage-LocalGaussianEngine.ps1"
+  },
+  "modes": [
+    "probe",
+    "inspect",
+    "preview",
+    "process"
+  ],
+  "formats": [
+    "RoomLab capture ZIP",
+    "RoomLab capture folder",
+    "undistorted COLMAP folder",
+    "standard Brush Gaussian PLY"
+  ],
+  "outputs": [
+    "result.json",
+    "model.ply or splat_output/splat.ply",
+    "worker.log",
+    "optional qa.json and worker-status.json"
+  ],
+  "pythonRequirements": {
+    "pycolmap": "3.11.1",
+    "Pillow": "12.3.0",
+    "numpy": "2.4.6"
+  },
+  "bundledInPortable": false,
+  "localStaging": true,
+  "licenseBoundary": "local existing binaries and source, not redistributable package; no raw media",
+  "gpuDispatch": "serialize with other GPU tasks including reconstruction-preview when input is COLMAP"
+}

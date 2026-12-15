@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0e13">
+  <title>项目管理器 · ReScene Studio</title>
+  <link rel="stylesheet" href="/rs-design.css">
+  <link rel="stylesheet" href="/launcher-index.css">
+  <script defer src="/launcher-index.js"></script>
+</head>
+<body class="rs-app">
+<script src="/rs-shell.js"></script>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-stereo" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M17 6v12M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+ <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 2.5-2 5 4"/></symbol>
+ <symbol id="i-pano" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></symbol>
+ <symbol id="i-rebuild" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="m12 7.5 4 2.3v4.4L12 16.5l-4-2.3V9.8Z"/><path d="M8 9.8 12 12l4-2.2M12 12v4.5"/></symbol>
+ <symbol id="i-beyond" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m12 3.5 3.2 6.2M20.2 9.6l-6.9.4M17.9 18.2 13.6 12.8M9.4 20.1l2.2-6.6M3.9 14.6l5.3-4.4M6.4 5.6l3.6 5.9"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H6m5-5-5 5 5 5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4.2l2 2h6.8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 1 0 20 15m0-10v4.5h-4.5"/></symbol>
+ <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3.5 10.5A2.5 2.5 0 0 1 6 8h12a2.5 2.5 0 0 1 2.5 2.5v4A2.5 2.5 0 0 1 18 17h-2.6a2 2 0 0 1-1.7-1l-.6-1a1.3 1.3 0 0 0-2.2 0l-.6 1a2 2 0 0 1-1.7 1H6a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M7 8V6.5M17 8V6.5"/></symbol>
+ <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<main class="pm" id="landing" aria-labelledby="pm-title">
+ <section class="pm-head">
+  <div>
+   <h1 id="pm-title">ReScene Studio</h1>
+   <p class="pm-tagline">Your next world starts here.<span>由平面，构筑世界。</span></p>
+  </div>
+  <label class="pm-search" for="pm-search"><svg><use href="#i-search"/></svg><input id="pm-search" type="search" placeholder="搜索项目或素材名" autocomplete="off"><span class="rs-kbd">/</span></label>
+ </section>
+
+ <section class="pm-actions" aria-label="开始">
+  <button class="pm-action pm-action-primary" id="pm-new" type="button"><span class="pm-action-icon"><svg><use href="#i-plus"/></svg></span><span><b>新建项目</b><small>选择模板，进入对应工作区</small></span><span class="rs-kbd">N</span></button>
+  <button class="pm-action" id="pm-open" type="button"><span class="pm-action-icon"><svg><use href="#i-folder"/></svg></span><span><b>打开项目</b><small>全部工作流的历史项目</small></span><span class="rs-kbd">/</span></button>
+  <button class="pm-action" id="pm-intake" type="button"><span class="pm-action-icon"><svg><use href="#i-headset"/></svg></span><span><b>接入头显采集</b><small>USB 往返 · 也可从本地导入采集</small></span></button>
+ </section>
+
+ <div class="pm-grid">
+  <section class="pm-recent" aria-labelledby="pm-recent-title">
+   <div class="pm-section-head"><h2 id="pm-recent-title">最近项目</h2><span id="pm-recent-count" class="pm-count"></span><span class="pm-fill"></span><button class="rs-btn rs-ghost" id="pm-refresh" type="button" title="重新读取项目"><svg><use href="#i-refresh"/></svg>刷新</button></div>
+   <div id="pm-cards" class="pm-cards" aria-live="polite" aria-busy="true"></div>
+  </section>
+  <aside class="pm-flows" aria-labelledby="pm-flows-title">
+   <div class="pm-section-head"><h2 id="pm-flows-title">工作流</h2><span class="pm-count">5 / WORKFLOWS</span></div>
+   <div id="pm-flow-list" class="pm-flow-list"></div>
+  </aside>
+ </div>
+
+ <section class="pm-dock" aria-label="引擎与设备">
+  <article class="pm-panel" id="pm-engine">
+   <header><span class="pm-panel-icon"><svg><use href="#i-chip"/></svg></span><div><h3>本地计算引擎</h3><p id="pm-engine-gpu">读取硬件…</p></div><span class="rs-tag" id="pm-engine-state" data-state="busy">检查中</span></header>
+   <div class="pm-vram"><div class="pm-vram-bar"><i id="pm-vram-fill"></i></div><span id="pm-vram-text">显存 —</span></div>
+   <ul id="pm-tools" class="pm-tools"></ul>
+  </article>
+  <article class="pm-panel" id="pm-device">
+   <header><span class="pm-panel-icon"><svg><use href="#i-headset"/></svg></span><div><h3>头显采集与回传</h3><p>ReScene for Quest / PICO</p></div><span class="rs-tag">USB</span></header>
+   <p class="pm-device-copy">在电脑启动随 Studio 提供的 USB 连接程序，就能接收头显选中的双目照片、录像和高斯扫描。Studio 处理完后，从头显下载并在回忆录打开。</p>
+   <div class="pm-device-actions"><button class="rs-btn" type="button" id="pm-device-intake"><svg><use href="#i-folder"/></svg>连接与导入说明</button></div>
+  </article>
+ </section>
+</main>
+
+<main class="pm pm-history" id="history-view" hidden aria-labelledby="workflow-title">
+ <a class="pm-back" href="/"><svg><use href="#i-left"/></svg>项目管理器</a>
+ <section class="pm-hh" id="history-hero">
+  <span class="pm-hh-icon" id="large-icon"></span>
+  <div class="pm-hh-copy"><span class="rs-eyebrow" id="workflow-sub"></span><h1 id="workflow-title" tabindex="-1"></h1><p id="workflow-description"></p></div>
+  <div class="pm-hh-actions"><a id="history-review" class="rs-btn" href="/production.html" hidden>打开影片审片台</a><a id="new-project" class="rs-btn rs-primary" href="#"><svg><use href="#i-plus"/></svg>新建项目</a></div>
+ </section>
+ <p class="pm-notice" id="availability" hidden></p>
+ <section class="pm-list-panel">
+  <div class="pm-section-head"><h2>历史项目</h2><span id="history-count" class="pm-count"></span><span class="pm-fill"></span>
+   <label class="pm-search pm-search-sm"><svg><use href="#i-search"/></svg><input type="search" id="history-search" placeholder="搜索项目…" autocomplete="off" aria-label="搜索项目"></label>
+   <button id="history-refresh" class="rs-btn rs-ghost" type="button" aria-label="重新读取项目" title="重新读取项目"><svg><use href="#i-refresh"/></svg></button>
+  </div>
+  <div id="history-results" class="pm-rows" aria-live="polite" aria-busy="true"></div>
+ </section>
+</main>
+
+<dialog class="rs-dialog" id="pm-new-dialog" aria-labelledby="pm-new-title">
+ <form method="dialog" class="pm-dialog">
+  <header><div><span class="rs-eyebrow">NEW PROJECT</span><h2 id="pm-new-title">新建项目</h2><p>选择项目模板。Studio 会在对应工作区建立独立的工作目录，原素材不会被修改。</p></div><button class="rs-btn rs-ghost" value="cancel" aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+  <div class="pm-templates" id="pm-templates" role="radiogroup" aria-label="项目模板"></div>
+  <footer><span class="pm-dialog-note" id="pm-template-note"></span><button class="rs-btn" value="cancel">取消</button><button class="rs-btn rs-primary" id="pm-create" value="create">进入工作区建立<svg><use href="#i-right"/></svg></button></footer>
+ </form>
+</dialog>
+
+<dialog class="rs-dialog" id="pm-intake-dialog" aria-labelledby="pm-intake-title">
+ <form method="dialog" class="pm-dialog pm-dialog-sm">
+  <header><div><span class="rs-eyebrow">HEADSET CAPTURE</span><h2 id="pm-intake-title">连接头显或手动导入</h2><p>用 USB 处理和回传双目照片、录像和高斯扫描；本地素材也可进入下列工作流。</p></div><button class="rs-btn rs-ghost" value="cancel" aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+  <div class="pm-intake-list">
+   <a class="pm-intake-item" href="/mediaflow.html?kind=panorama-photo&amp;new=1" style="--tone:var(--tone-pano)"><span class="pm-tile"><svg><use href="#i-pano"/></svg></span><span><b>全景扫描采集包</b><small>RoomVision 手机或头显采集 ZIP，含标定位姿 → 全景照片</small></span><svg class="pm-go"><use href="#i-right"/></svg></a>
+   <a class="pm-intake-item" href="/mediaflow.html?kind=gaussian&amp;new=1" style="--tone:var(--tone-rebuild)"><span class="pm-tile"><svg><use href="#i-rebuild"/></svg></span><span><b>三维重建采集包</b><small>RoomLab 采集 ZIP 或已解算的 COLMAP 目录 → 高斯泼溅</small></span><svg class="pm-go"><use href="#i-right"/></svg></a>
+   <a class="pm-intake-item" href="/mediaflow.html?kind=stereo-video&amp;new=1" style="--tone:var(--tone-stereo)"><span class="pm-tile"><svg><use href="#i-stereo"/></svg></span><span><b>普通单目视频转立体</b><small>已是双目视频请使用上方 USB 往返，保留真实左右眼</small></span><svg class="pm-go"><use href="#i-right"/></svg></a>
+  </div>
+ </form>
+</dialog>
+<noscript><p class="pm-notice">需要开启 JavaScript 才能读取本机项目。</p></noscript>
+</body></html>

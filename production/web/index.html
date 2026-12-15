@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReScene Studio · 制片工作站</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="/rs-design.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/shot_review.css">
+<script defer src="/shot_review.js?v=playback-recovery-1"></script>
+<script defer src="/hierarchy.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body class="rs-app">
+<script src="/rs-shell.js"></script>
+<svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+ <symbol id="i-nodes" viewBox="0 0 24 24"><rect x="3" y="9" width="5" height="6" rx="1"/><rect x="16" y="3" width="5" height="6" rx="1"/><rect x="16" y="15" width="5" height="6" rx="1"/><path d="M8 12h3m0 0V6h5m-5 6v6h5"/></symbol>
+ <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-6 4 12 3-6h4"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol>
+ <symbol id="i-scan" viewBox="0 0 24 24"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m11-5v4a1 1 0 0 1-1 1h-4M4 12h16"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="i-sphere" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18m-16-5h14m-14 10h14"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header class="titlebar">
+ <div class="brand"><svg class="brandmark" width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="m3 15 10-11 7 3-9 11Z" fill="#83aac9"/><path d="m11 18 9-11 7 6-10 10Z" fill="#48627b"/><path d="m3 15 8 3 6 5-9-2Z" fill="#b1c4d7"/></svg><span>ReScene <b>Studio</b></span></div>
+ <div class="branddivider"></div><span class="maker">LINYANOS</span>
+ <span class="titlebar-fill"></span><span id="connection" class="title-mode">正在连接本地工作站</span>
+</header>
+<nav class="topnav" aria-label="工作区">
+ <div class="nav-start">
+  <a class="navlink" href="/?kind=theatre"><svg><use href="#i-grid"/></svg> 工作流首页</a>
+  <button id="project-nav" class="navlink" type="button"><svg><use href="#i-folder"/></svg> 项目</button>
+  <button id="production-nav" class="navlink selected" type="button"><svg><use href="#i-sphere"/></svg> 视频审片 <span class="nav-context">BEYOND FRAME</span></button>
+  <button id="node-workspace-nav" class="navlink" type="button" title="返回当前项目的总节点图"><svg><use href="#i-nodes"/></svg> 制片节点图</button>
+  <a id="mediaflow-nav" class="navlink" href="/mediaflow.html"><svg><use href="#i-scan"/></svg> 媒体工作流</a>
+  <button id="monitor-nav" class="navlink" type="button"><svg><use href="#i-pulse"/></svg> 监控总控</button>
+ </div>
+ <div class="nav-actions">
+  <button id="stop" class="button quiet" type="button" disabled><svg><use href="#i-stop"/></svg> 停止</button>
+  <button id="produce" class="button primary" type="button" disabled><svg><use href="#i-play"/></svg> 自动制片</button>
+ </div>
+</nav>
+<main>
+ <div class="workspace" id="studio-workspace" data-hierarchy-mode="review">
+  <aside class="sidebar panel" id="project-panel" aria-label="影片镜头与制片项目">
+   <section id="film-shot-pane" class="film-shot-pane" aria-labelledby="film-shots-title">
+    <div class="aside-title film-shot-title"><div><div class="eyebrow">FILM SHOTS</div><h2 id="film-shots-title">影片镜头</h2></div><span id="film-shot-count" class="status-tag">—</span></div>
+    <div class="film-shot-filters"><label class="sr-only" for="film-shot-search">搜索镜头</label><input type="search" id="film-shot-search" autocomplete="off" placeholder="镜头名、编号或源帧"></div>
+    <div id="film-shot-list" class="film-shot-list" aria-label="可审片镜头"><p class="muted">正在读取影片目录…</p></div>
+   </section>
+   <details id="project-library-panel" class="secondary-projects">
+    <summary><svg><use href="#i-folder"/></svg> 制片项目 <span>目录与原片</span></summary>
+   <div class="aside-title"><div><div class="eyebrow">PRODUCTION LIBRARY</div><h2 id="projects-title">项目库</h2></div><button id="new-project" class="button new-project-entry" type="button" title="新建制片项目" aria-label="新建制片项目"><svg><use href="#i-plus"/></svg>新建项目</button></div>
+   <div id="projects" class="project-list"><p class="muted">正在读取项目…</p></div>
+   <div class="panel-divider"></div>
+   <section class="intake" aria-labelledby="source-title">
+    <div class="mini-heading"><svg><use href="#i-film"/></svg><div><h3 id="source-title">原片入口</h3><small>LOCAL SOURCE</small></div></div>
+    <ol class="steps">
+     <li><span>01</span><div><strong>创建项目目录</strong><p>工作站会建立原片、索引、节点任务与候选输出目录。</p></div></li>
+     <li><span>02</span><div><strong>放入一部原片</strong><p>把文件放到下方原片目录。此版本每个项目只识别一部源片。</p></div></li>
+     <li><span>03</span><div><strong>启动审片</strong><p>读取源片帧时间戳，生成画面切换候选和审片证据。</p></div></li>
+    </ol>
+    <div class="path-card"><code id="source-path" aria-label="原片目录路径">创建或选择项目后显示</code><button id="copy-path" class="icon-button" type="button" aria-label="复制原片目录" title="复制原片目录" disabled><svg><use href="#i-copy"/></svg></button></div>
+    <button id="scan" class="button full" type="button" disabled><svg><use href="#i-scan"/></svg> 启动审片</button>
+    <div id="source-status" class="small-status" role="status"></div>
+   </section>
+   </details>
+  </aside>
+  <section class="canvas-panel panel film-review-panel" id="film-review-panel" aria-labelledby="film-review-title">
+   <header class="project-head film-review-head">
+    <div><div class="eyebrow">BEYOND FRAME / FILM REVIEW</div><h1 id="film-review-title">宇宙末日</h1></div>
+    <div class="hierarchy-actions"><button id="open-storyboard-library" class="button storyboard-entry" type="button" aria-label="打开拆片资料库" title="打开保存的历史拆片"><svg><use href="#i-film"/></svg><span id="storyboard-entry-text">拆片资料库</span></button>
+    <button id="open-task-overview" class="button hierarchy-icon" type="button" aria-label="打开总任务图" title="打开总任务图"><svg><use href="#i-nodes"/></svg><span>总任务图</span></button></div>
+   </header>
+   <div id="film-review-mount"></div>
+  </section>
+  <section class="canvas-panel panel catalog-task-panel" id="catalog-task-panel" aria-labelledby="catalog-task-title" hidden>
+   <header class="project-head catalog-task-head">
+    <div><div id="catalog-task-breadcrumb" class="eyebrow">影片 / 总任务图</div><h1 id="catalog-task-title">总任务图</h1><p class="muted" id="catalog-task-subtitle"></p></div>
+    <div class="hierarchy-actions"><button id="detail-open-review" class="button" type="button" hidden><svg><use href="#i-film"/></svg>审片</button><button id="catalog-task-back" class="button quiet" type="button"><span aria-hidden="true">←</span> 返回上一层</button></div>
+   </header>
+   <div id="catalog-task-content" class="catalog-task-content"></div>
+  </section>
+  <section class="canvas-panel panel" id="production-panel" aria-labelledby="current-title" hidden>
+   <div id="production-hierarchy-toolbar" class="hierarchy-toolbar" hidden><span class="eyebrow" id="production-hierarchy-crumb"></span><div class="hierarchy-actions"><span id="selected-shot-count" class="status-tag" hidden>已选 0</span><button id="produce-selected" class="button" type="button" disabled hidden>制片选中</button><button id="assemble-adopted" class="button" type="button" disabled hidden>拼接已采用</button><button id="produce-shot" class="button primary" type="button" disabled hidden><svg><use href="#i-play"/></svg>只制片这一段</button><button id="production-hierarchy-back" class="button quiet" type="button"><span aria-hidden="true">←</span> 返回上一层</button></div></div>
+   <header class="project-head"><div><div class="eyebrow" id="project-code">RE / PRODUCTION</div><h1 id="current-title">360° 制片工作站</h1><span id="project-caption" class="muted">创建项目，开始从已核对的原片建立镜头计划。</span></div><div class="project-badge" id="project-badge" hidden></div></header>
+   <div id="facts" class="facts"></div>
+   <div class="graphbar"><div class="section-title"><svg><use href="#i-nodes"/></svg><div><h2>制片节点图</h2><small>WORKFLOW GRAPH</small></div></div><div class="graph-actions"><span id="graph-revision" class="status-tag">未生成</span><button id="plan" class="button" type="button" disabled>生成节点计划 <svg><use href="#i-arrow"/></svg></button></div></div>
+   <section id="evidence-strip" class="evidence-strip" aria-label="源片审片证据" hidden><div id="evidence-detail"></div></section>
+   <div id="graph" class="graph">
+    <div class="graph-empty"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="50" rx="42" ry="29"/><ellipse cx="60" cy="50" rx="16" ry="29"/><path d="M18 50h84m-75-17h66m-66 34h66M2 50h8m100 0h8M60 5v8m0 74v8"/><circle cx="60" cy="50" r="4"/></svg><h3>等待真实审片资料</h3><p>先在左栏放入原片并启动审片。节点图只显示项目里实际生成的计划和依赖。</p></div>
+   </div>
+   <footer class="graph-foot"><span><i class="legend-dot"></i> 选中节点 <i class="legend-line"></i> 依赖关系</span><span id="graph-summary">原片与验证后的候选保持分开</span></footer>
+  </section>
+  <aside id="production-inspector" class="inspector panel" aria-labelledby="inspector-title" hidden>
+   <div class="aside-title"><div><div class="eyebrow">WORKFLOW INSPECTOR</div><h2 id="inspector-title">节点检查器</h2></div><svg class="aside-icon"><use href="#i-nodes"/></svg></div>
+   <section class="inspect-global">
+    <label for="global-resolution">项目渲染规格</label>
+    <div class="inline"><select id="global-resolution" disabled></select><button id="save-global" class="button" type="button" disabled>应用</button></div>
+    <p id="global-note" class="fineprint">节点没有独立设置时使用项目规格。</p>
+   </section>
+   <div class="panel-divider"></div>
+   <div id="node-empty" class="node-empty"><p>选择节点，查看任务清单、提示词和实际依赖关系。</p></div>
+   <form id="node-form" class="node-form" hidden>
+    <div class="node-top"><span id="node-id" class="eyebrow"></span><span id="node-state" class="status-tag"></span></div>
+    <h3 id="node-title"></h3><p id="node-desc" class="muted"></p>
+    <dl id="node-meta" class="node-meta"></dl>
+    <div id="review-entry" class="review-entry" hidden><button id="review-open" class="button full" type="button" disabled><svg><use href="#i-film"/></svg> 查看输入与渲染对照</button><small id="review-entry-note"></small></div>
+    <section id="branch-adoption" class="branch-adoption" hidden aria-label="采用已完成支线">
+     <label for="adopt-branch">完成的支线产物</label><div class="inline"><select id="adopt-branch" disabled></select><button id="adopt-shot" class="button" type="button" disabled>采用这一版</button></div>
+     <p id="branch-note" class="fineprint" role="status"></p>
+    </section>
+    <label for="node-checklist">任务清单 <span>每行一项</span></label><textarea id="node-checklist" rows="3" maxlength="6000"></textarea>
+    <label for="node-prompt">阶段提示词</label><textarea id="node-prompt" rows="4" maxlength="6000"></textarea>
+    <label for="node-resolution">本节点渲染规格</label><select id="node-resolution"></select>
+    <fieldset id="grade-fields" class="grade-fields" hidden><legend>母版画面调整</legend><div><label>朝向 (°)<input id="grade-yaw" type="number" min="-180" max="180" step="1" value="0"></label><label>亮度<input id="grade-brightness" type="number" min="-0.1" max="0.1" step="0.01" value="0"></label><label>对比度<input id="grade-contrast" type="number" min="0.85" max="1.15" step="0.01" value="1"></label><label>饱和度<input id="grade-saturation" type="number" min="0.75" max="1.25" step="0.01" value="1"></label></div><p class="fineprint">仅作用在已确认投影的 360 候选。提示词用于指导规划，不是任意工具命令。</p></fieldset>
+    <p class="fineprint">保存后，后续受影响的计划或结果会按后端状态标出，需重新确认。</p>
+    <button id="save-node" class="button full" type="submit">保存节点</button>
+    <div id="node-notice" class="small-status" role="status"></div>
+   </form>
+  </aside>
+ </div>
+ <section id="monitor-panel" class="monitor panel" aria-labelledby="monitor-title">
+  <header class="monitor-head"><div class="section-title"><svg><use href="#i-pulse"/></svg><div><h2 id="monitor-title">处理中心</h2><small>EXECUTION &amp; RESOURCES</small></div></div><div class="monitor-actions"><button id="refresh-monitor" class="button quiet" type="button">刷新</button><button id="doctor-open" class="button" type="button">环境与模型</button></div></header>
+  <div class="monitor-main"><section><h3>任务状态</h3><div id="task-monitor" class="stat-block muted">尚未读取任务。</div></section><section><h3>工作站占用</h3><div id="resource-monitor" class="stat-block muted">尚未读取占用。</div></section><section><h3>磁盘分项</h3><div id="storage-monitor" class="stat-block muted">尚未读取磁盘。</div></section></div>
+ </section>
+</main>
+<footer class="statusbar"><div><span class="footdot"></span><span id="footer-status">等候工作站返回状态</span></div><span>FROM PLANE TO WORLD.</span></footer>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="new-dialog" aria-labelledby="new-title">
+ <form id="create-form"><header class="modal-head"><div><div class="eyebrow">NEW PRODUCTION</div><h2 id="new-title">新建制片项目</h2></div><button class="icon-button" type="button" data-close="new-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+ <div class="modal-content"><label for="project-name">项目名称</label><input id="project-name" type="text" maxlength="80" required placeholder="例如：极光观测">
+ <label for="project-layout">原片投影</label><select id="project-layout" required></select>
+ <p class="fineprint">请选择素材本身的投影方式，不是希望输出的格式。普通平面视频可审片和规划；未经真实全景扩展不能输出 360 母版。</p></div>
+ <footer class="modal-actions"><button type="button" class="button quiet" data-close="new-dialog">取消</button><button id="create-project" class="button primary" type="submit">创建项目</button></footer></form>
+</dialog>
+<dialog id="produce-dialog" aria-labelledby="produce-title">
+ <form id="produce-form"><header class="modal-head"><div><div class="eyebrow">APPROVE &amp; RUN</div><h2 id="produce-title">确认这版制片计划</h2></div><button class="icon-button" type="button" data-close="produce-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+ <div class="modal-content"><p id="produce-summary"></p><p class="fineprint">只按已确认且受支持的节点运行，输出新候选，不覆盖原片。渲染耗时取决于输出规格和当前工作站；任务实际进度在监控台显示。</p></div>
+ <footer class="modal-actions"><button type="button" class="button quiet" data-close="produce-dialog">返回检查</button><button id="confirm-produce" class="button primary" type="submit">确认并运行</button></footer></form>
+</dialog>
+<dialog id="doctor-dialog" class="wide-dialog" aria-labelledby="doctor-title">
+ <header class="modal-head"><div><div class="eyebrow">ENVIRONMENT &amp; MODEL HUB</div><h2 id="doctor-title">环境与模型</h2></div><button class="icon-button" type="button" data-close="doctor-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></header>
+ <div class="modal-content"><div id="doctor-data" class="muted">正在检查本机环境…</div>
+ <details id="hardware-profile" hidden><summary>填写另一台电脑配置，查看模型建议</summary><form id="profile-form" class="profile-form"><label>CPU 逻辑线程<input id="profile-cpu" type="number" min="1" max="1024" step="1" required></label><label>内存 (GiB)<input id="profile-ram" type="number" min="1" max="2048" required></label><label>显存 (GiB)<input id="profile-vram" type="number" min="0" max="512" required></label><label>显卡品牌<select id="profile-vendor"><option value="unknown">未知或集显</option><option value="nvidia">NVIDIA</option><option value="amd">AMD</option><option value="intel">Intel</option></select></label><button id="profile-check" class="button" type="submit">按配置评估</button></form></details></div>
+ <footer class="modal-actions"><button type="button" class="button" data-close="doctor-dialog">关闭</button></footer>
+</dialog>
+<dialog id="frame-dialog" class="wide-dialog" aria-labelledby="frame-title"><header class="modal-head"><div><div class="eyebrow">SOURCE EVIDENCE</div><h2 id="frame-title">源片抽帧</h2></div><button class="icon-button" type="button" data-close="frame-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></header><div class="modal-content" id="frame-content"></div></dialog>
+
+<dialog id="review-dialog" class="review-dialog" aria-labelledby="review-title">
+ <header class="modal-head review-head">
+  <div><div class="eyebrow">FRAME-ALIGNED REVIEW</div><h2 id="review-title">360° 对照审片</h2><p id="review-subtitle" class="fineprint"></p></div>
+  <button class="icon-button" type="button" data-close="review-dialog" aria-label="关闭对照审片"><svg><use href="#i-close"/></svg></button>
+ </header>
+ <div class="review-body">
+  <div class="review-toolbar">
+   <div class="review-version"><label for="review-version">已验证候选版本</label><select id="review-version" disabled><option>正在读取版本…</option></select></div>
+   <div class="review-views" role="group" aria-label="360 朝向"><button type="button" class="button" data-review-view="front" aria-pressed="true" disabled>前方</button><button type="button" class="button" data-review-view="left" aria-pressed="false" disabled>左侧</button><button type="button" class="button" data-review-view="right" aria-pressed="false" disabled>右侧</button><button type="button" class="button" data-review-view="rear" aria-pressed="false" disabled>后方</button></div>
+  </div>
+  <div class="review-screen-grid">
+   <section class="review-screen"><h3>输入素材</h3><span class="review-screen-tag">SOURCE</span><video id="review-source-video" muted playsinline preload="auto" aria-label="输入素材同步审片窗口"></video></section>
+   <section class="review-screen"><h3>渲染候选</h3><span class="review-screen-tag">CANDIDATE</span><video id="review-candidate-video" muted playsinline preload="auto" aria-label="母版候选同步审片窗口"></video></section>
+  </div>
+  <div class="review-feedback"><p id="review-message" class="review-message" role="status" aria-live="polite">等待本地对照代理。</p><button type="button" id="review-retry" class="button quiet" disabled>重新读取</button></div>
+ </div>
+ <footer class="review-transport">
+  <div class="review-transport-top">
+   <button type="button" id="review-play" class="button primary" disabled><svg><use href="#i-play"/></svg><span>播放</span></button>
+   <button type="button" id="review-prev-frame" class="button quiet" title="上一帧" aria-label="上一帧" disabled>−1</button>
+   <button type="button" id="review-next-frame" class="button quiet" title="下一帧" aria-label="下一帧" disabled>+1</button>
+   <output id="review-clock" class="review-clock" for="review-seek">—</output>
+   <div class="review-window"><button id="review-prev-window" class="button quiet" type="button" disabled>上一窗口</button><button id="review-next-window" class="button quiet" type="button" disabled>下一窗口</button></div>
+  </div>
+  <label class="review-seek-label"><span class="sr-only">输入素材帧位置</span><input id="review-seek" type="range" min="0" max="0" step="1" value="0" disabled></label>
+  <p id="review-caption" class="fineprint"></p>
+ </footer>
+</dialog>
+
+</body>
+</html>
